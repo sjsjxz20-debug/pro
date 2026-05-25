@@ -1,0 +1,6 @@
+# Ignore deployment scripts with hardcoded credentials
+deploy.py
+
+# Ignore local temporary/system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生日快乐!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fdfcfb;
+      font-family: 'Noto Serif SC', '宋体', 'SimSun', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== 主布局 ===== */
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 56px;
+      gap: 36px;
+    }
+
+    /* ===== 左侧文字区域 ===== */
+    .text-panel {
+      flex: 0 0 44%;
+      max-width: 480px;
+    }
+
+    .text-panel h2 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.8;
+      color: #e74c3c;
+      margin-bottom: 28px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: textFadeIn 0.9s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .text-panel .poem p {
+      font-size: 16.5px;
+      font-weight: 400;
+      line-height: 2.4;
+      color: #e74c3c;
+      text-align: left;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: textFadeIn 0.8s ease forwards;
+    }
+    .text-panel .poem p:nth-child(1)  { animation-delay: 0.9s;  }
+    .text-panel .poem p:nth-child(2)  { animation-delay: 1.25s; }
+    .text-panel .poem p:nth-child(3)  { animation-delay: 1.6s;  }
+    .text-panel .poem p:nth-child(4)  { animation-delay: 1.95s; }
+    .text-panel .poem p:nth-child(5)  { animation-delay: 2.3s;  }
+    .text-panel .poem p:nth-child(6)  { animation-delay: 2.65s; }
+    .text-panel .poem p:nth-child(7)  { animation-delay: 3.0s;  }
+
+    .signature {
+      text-align: right;
+      font-size: 15px;
+      color: #e74c3c;
+      letter-spacing: 1.5px;
+      margin-top: 24px;
+      margin-bottom: 36px;
+      padding-right: 10px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: textFadeIn 0.8s ease forwards;
+      animation-delay: 3.4s;
+    }
+
+    .birthday-section {
+      text-align: left;
+    }
+
+    .birthday-section h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #e74c3c;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: textFadeIn 0.9s ease forwards;
+      animation-delay: 3.9s;
+    }
+
+    .thick-line {
+      width: 100%;
+      height: 4px;
+      background: #1a1a1a;
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: lineGrow 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: 4.5s;
+    }
+
+    @keyframes textFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lineGrow {
+      to { transform: scaleX(1); }
+    }
+
+    /* ===== 右侧 Canvas 区域 ===== */
+    .canvas-panel {
+      flex: 1;
+      min-height: 640px;
+      position: relative;
+    }
+
+    #loveTree {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 920px) {
+      .container {
+        flex-direction: column;
+        padding: 28px 22px;
+        gap: 16px;
+      }
+      .text-panel {
+        flex: none;
+        max-width: 100%;
+        order: 2;
+      }
+      .canvas-panel {
+        order: 1;
+        flex: none;
+        width: 100%;
+        min-height: 400px;
+        height: 400px;
+      }
+      .text-panel h2  { font-size: 22px; margin-bottom: 20px; }
+      .text-panel .poem p { font-size: 15px; line-height: 2.2; }
+      .birthday-section h1 { font-size: 26px; }
+    }
+
+    @media (max-width: 500px) {
+      .container { padding: 20px 16px; }
+      .text-panel h2  { font-size: 20px; }
+      .text-panel .poem p { font-size: 14px; }
+      .birthday-section h1 { font-size: 22px; }
+      .canvas-panel { min-height: 340px; height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 左侧文字 -->
+    <div class="text-panel">
+      <h2>有一棵树，替我记住所有想说的话。</h2>
+
+      <div class="poem">
+        <p>有一棵树，替我记住所有想说的话。</p>
+        <p>每一片叶子都是一颗心，</p>
+        <p>有的是去年的笑，有的是明天的路，</p>
+        <p>有的什么也不是，只是单纯地想对你好。</p>
+        <p>今天它们一起响，风一吹，全是祝福。</p>
+        <p>从第一次见面到往后余生，所有的幸运都不是偶然。</p>
+        <p>有一棵树，它的年轮刻着我们的故事，枝头挂满我替你攒下的好天气。</p>
+      </div>
+
+      <div class="signature">-- 何翊翔--</div>
+
+      <div class="birthday-section">
+        <h1>又长一岁，愿你心上永远枝繁。</h1>
+        <div class="thick-line"></div>
+      </div>
+    </div>
+
+    <!-- 右侧 Canvas 爱心树 -->
+    <div class="canvas-panel">
+      <canvas id="loveTree"></canvas>
+    </div>
+  </div>
+
+  <script>
+  // ============================================================
+  //  爱心树 — 纯 Canvas + JavaScript 实现
+  // ============================================================
+  (function () {
+    'use strict';
+
+    const canvas = document.getElementById('loveTree');
+    const ctx    = canvas.getContext('2d');
+
+    // ---- 全局状态 ----
+    let W, H, centerX;
+    let heartCY, heartR;
+    let trunkBottom, trunkTopY;
+    let treeSegments = [];
+    let heartDots    = [];
+    let fallingList  = [];
+    let startTime    = null;
+
+    // ---- 预计算单位心形路径（用于绘制小爱心）----
+    const UNIT_HEART = [];
+    for (let i = 0; i <= 28; i++) {
+      const t = (i / 28) * Math.PI * 2;
+      UNIT_HEART.push({
+        x:  16 * Math.pow(Math.sin(t), 3) / 17,
+        y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17
+      });
+    }
+
+    // ---- 固定种子伪随机（保证每次生成的树相同）----
+    let _seed = 0;
+    function seedRandom(s) { _seed = s; }
+    function sRand() {
+      _seed = (_seed * 16807) % 2147483647;
+      return (_seed - 1) / 2147483646;
+    }
+
+    // ---- 尺寸 & 初始化 ----
+    function resize() {
+      const panel = canvas.parentElement;
+      W = panel.clientWidth;
+      H = panel.clientHeight;
+      canvas.width  = W;
+      canvas.height = H;
+
+      centerX    = W / 2;
+      heartCY    = H * 0.34;
+      heartR     = Math.min(W * 0.36, H * 0.24);
+      trunkBottom = H - 28;
+      trunkTopY   = heartCY + heartR * 0.68;
+
+      buildTree();
+      buildHeartDots();
+      fallingList = [];
+    }
+
+    // ============================================================
+    //  树干 & 树枝生成
+    // ============================================================
+    function buildTree() {
+      seedRandom(42);
+      treeSegments = [];
+
+      const trunkH = trunkBottom - trunkTopY;
+
+      function branch(x, y, angle, len, w, depth) {
+        if (depth > 4 || len < 8 || w < 0.7) return;
+
+        const ex = x + Math.sin(angle) * len;
+        const ey = y - Math.cos(angle) * len;
+
+        treeSegments.push({ x1: x, y1: y, x2: ex, y2: ey, w: w, depth: depth });
+
+        const spread  = 0.22 + sRand() * 0.28;
+        const shrink  = 0.60 + sRand() * 0.14;
+        const wShrink = 0.62;
+
+        branch(ex, ey, angle - spread, len * shrink, w * wShrink, depth + 1);
+        branch(ex, ey, angle + spread, len * shrink, w * wShrink, depth + 1);
+      }
+
+      // 从树干顶端发出主要枝干
+      branch(centerX, trunkTopY, -(0.28 + sRand() * 0.12), trunkH * 0.40, 5.5, 0);
+      branch(centerX, trunkTopY,  (0.28 + sRand() * 0.12), trunkH * 0.40, 5.5, 0);
+      branch(centerX, trunkTopY,   sRand() * 0.08 - 0.04,  trunkH * 0.34, 4.5, 0);
+
+      // 从树干中部发出辅助枝
+      const midY = trunkTopY + trunkH * 0.28;
+      branch(centerX, midY, -0.52, trunkH * 0.28, 3.8, 1);
+      branch(centerX, midY,  0.52, trunkH * 0.28, 3.8, 1);
+    }
+
+    // ============================================================
+    //  心形内部散布点生成
+    // ============================================================
+    function inHeart(px, py) {
+      const nx = (px - centerX) / heartR;
+      const ny = (heartCY - py) / heartR;           // 翻转 y
+      const a  = nx * nx + ny * ny - 1;
+      return a * a * a - nx * nx * ny * ny * ny < 0;
+    }
+
+    function buildHeartDots() {
+      heartDots = [];
+      const TARGET = 550;
+
+      while (heartDots.length < TARGET) {
+        const rx = (Math.random() * 2 - 1) * heartR * 1.25;
+        const ry = (Math.random() * 2 - 1) * heartR * 1.40;
+
+        if (!inHeart(centerX + rx, heartCY + ry)) continue;
+
+        const hue   = Math.random() * 55;              // 红 → 黄橙
+        const sat   = 62 + Math.random() * 38;
+        const light = 44 + Math.random() * 26;
+        const alpha = 0.50 + Math.random() * 0.40;
+
+        heartDots.push({
+          x: centerX + rx,
+          y: heartCY + ry,
+          size: 3 + Math.random() * 8.5,
+          color: `hsla(${hue},${sat}%,${light}%,${alpha})`,
+          rot: (Math.random() - 0.5) * 0.45
+        });
+      }
+      // 随机打乱绘制顺序
+      heartDots.sort(() => Math.random() - 0.5);
+    }
+
+    // ============================================================
+    //  绘制工具函数
+    // ============================================================
+
+    /** 绘制一个小爱心 */
+    function drawHeart(x, y, size, color, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (rot) ctx.rotate(rot);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(UNIT_HEART[0].x * size, UNIT_HEART[0].y * size);
+      for (let i = 1; i < UNIT_HEART.length; i++) {
+        ctx.lineTo(UNIT_HEART[i].x * size, UNIT_HEART[i].y * size);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /** 绘制树干（锥形填充） */
+    function drawTrunk(progress) {
+      const bw = Math.max(10, Math.min(18, W * 0.032));
+      const tw = bw * 0.32;
+      const curTop  = trunkBottom - (trunkBottom - trunkTopY) * progress;
+      const curTopW = bw + (tw - bw) * progress;
+
+      // 主干形体
+      ctx.beginPath();
+      ctx.moveTo(centerX - bw / 2, trunkBottom);
+      ctx.quadraticCurveTo(centerX - bw / 2 - 4, (trunkBottom + curTop) / 2, centerX - curTopW / 2, curTop);
+      ctx.lineTo(centerX + curTopW / 2, curTop);
+      ctx.quadraticCurveTo(centerX + bw / 2 + 4, (trunkBottom + curTop) / 2, centerX + bw / 2, trunkBottom);
+      ctx.closePath();
+
+      const grd = ctx.createLinearGradient(centerX - bw, 0, centerX + bw, 0);
+      grd.addColorStop(0,    '#251508');
+      grd.addColorStop(0.3,  '#3f2819');
+      grd.addColorStop(0.5,  '#523822');
+      grd.addColorStop(0.7,  '#3f2819');
+      grd.addColorStop(1,    '#251508');
+      ctx.fillStyle = grd;
+      ctx.fill();
+
+      // 树根（延伸）
+      if (progress > 0.35) {
+        const rp = Math.min(1, (progress - 0.35) / 0.35);
+        ctx.strokeStyle = '#3f2819';
+        ctx.lineCap = 'round';
+
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(centerX - bw / 2 + 2, trunkBottom);
+        ctx.quadraticCurveTo(centerX - bw - 12, trunkBottom + 4, centerX - bw - 26 * rp, trunkBottom + 10 * rp);
+        ctx.stroke();
+
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(centerX + bw / 2 - 2, trunkBottom);
+        ctx.quadraticCurveTo(centerX + bw + 10, trunkBottom + 5, centerX + bw + 22 * rp, trunkBottom + 9 * rp);
+        ctx.stroke();
+
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX - bw / 2 + 6, trunkBottom);
+        ctx.quadraticCurveTo(centerX - bw - 4, trunkBottom + 8, centerX - bw - 14 * rp, trunkBottom + 14 * rp);
+        ctx.stroke();
+
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX + bw / 2 - 5, trunkBottom);
+        ctx.quadraticCurveTo(centerX + bw + 4, trunkBottom + 9, centerX + bw + 15 * rp, trunkBottom + 13 * rp);
+        ctx.stroke();
+      }
+    }
+
+    /** 绘制地面阴影 */
+    function drawGroundShadow() {
+      ctx.save();
+      const grd = ctx.createRadialGradient(centerX, trunkBottom + 4, 2, centerX, trunkBottom + 6, 70);
+      grd.addColorStop(0, 'rgba(60, 35, 18, 0.13)');
+      grd.addColorStop(1, 'transparent');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.ellipse(centerX, trunkBottom + 6, 72, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /** 绘制树枝 */
+    function drawBranches(progress) {
+      const total = treeSegments.length;
+      const show  = Math.floor(progress * total);
+
+      for (let i = 0; i < show && i < total; i++) {
+        const seg = treeSegments[i];
+        // 最后几个正在"长出"的枝条渐进显示
+        let p = 1;
+        if (i >= show - 3) {
+          p = Math.min(1, (progress * total - i) * 0.6);
+        }
+        const ex = seg.x1 + (seg.x2 - seg.x1) * p;
+        const ey = seg.y1 + (seg.y2 - seg.y1) * p;
+
+        ctx.beginPath();
+        ctx.moveTo(seg.x1, seg.y1);
+        ctx.lineTo(ex, ey);
+        ctx.strokeStyle = seg.depth < 2 ? '#3f2819' : '#5e4433';
+        ctx.lineWidth   = seg.w;
+        ctx.lineCap     = 'round';
+        ctx.stroke();
+      }
+    }
+
+    /** 绘制心形中的小爱心 */
+    function drawHeartDots(count, breathe) {
+      const b = breathe || 1;
+      const n = Math.min(count, heartDots.length);
+      for (let i = 0; i < n; i++) {
+        const d  = heartDots[i];
+        const dx = centerX + (d.x - centerX) * b;
+        const dy = heartCY + (d.y - heartCY) * b;
+
+        // 刚出现的爱心有缩放弹跳
+        let scale = 1;
+        if (i > count - 12) {
+          const age = (count - 1 - i);
+          scale = Math.min(1, age / 10);
+          scale = scale * (2 - scale); // ease-out
+        }
+
+        drawHeart(dx, dy, d.size * scale, d.color, d.rot);
+      }
+    }
+
+    // ============================================================
+    //  飘落的爱心
+    // ============================================================
+    class FallingHeart {
+      constructor() {
+        const t  = Math.random() * Math.PI * 2;
+        const bx = 16 * Math.pow(Math.sin(t), 3) / 17 * heartR;
+        const by = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17 * heartR;
+
+        this.x    = centerX + bx;
+        this.y    = heartCY + by;
+        this.size = 2 + Math.random() * 5;
+        this.vx   = (Math.random() - 0.5) * 0.55;
+        this.vy   = 0.35 + Math.random() * 1.1;
+        this.rot  = (Math.random() - 0.5) * 0.5;
+        this.rSpd = (Math.random() - 0.5) * 0.025;
+        this.life = 1;
+        this.decay = 0.003 + Math.random() * 0.005;
+        this.hue  = Math.random() * 50;
+      }
+      update() {
+        this.x   += this.vx;
+        this.y   += this.vy;
+        this.vx  += (Math.random() - 0.5) * 0.03;
+        this.rot += this.rSpd;
+        this.life -= this.decay;
+      }
+      draw() {
+        const a = Math.max(0, this.life) * 0.6;
+        drawHeart(this.x, this.y, this.size * Math.max(0.3, this.life),
+          `hsla(${this.hue},72%,55%,${a})`, this.rot);
+      }
+      dead() { return this.life <= 0 || this.y > H + 20; }
+    }
+
+    // ============================================================
+    //  动画主循环
+    // ============================================================
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function animate(ts) {
+      if (!startTime) startTime = ts;
+      const t = (ts - startTime) / 1000;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // —— 动画阶段进度 ——
+      const trunkP  = clamp((t - 0.2) / 2.2, 0, 1);      // 0.2 s → 2.4 s
+      const branchP = clamp((t - 1.6) / 2.8, 0, 1);       // 1.6 s → 4.4 s
+      const heartP  = clamp((t - 3.0) / 5.5, 0, 1);       // 3.0 s → 8.5 s
+      const idle    = t > 8.5;
+
+      // 呼吸效果
+      const breathe = heartP > 0.7
+        ? 1 + Math.sin(t * 1.6) * 0.014
+        : 1;
+
+      // 地面阴影
+      if (trunkP > 0.4) drawGroundShadow();
+
+      // 树干
+      if (trunkP > 0) drawTrunk(trunkP);
+
+      // 树枝
+      if (branchP > 0) drawBranches(branchP);
+
+      // 心形爱心
+      const visibleN = Math.floor(heartP * heartDots.length);
+      if (visibleN > 0) drawHeartDots(visibleN, breathe);
+
+      // 飘落爱心
+      if (idle && Math.random() < 0.045) {
+        fallingList.push(new FallingHeart());
+      }
+      for (let i = fallingList.length - 1; i >= 0; i--) {
+        fallingList[i].update();
+        fallingList[i].draw();
+        if (fallingList[i].dead()) fallingList.splice(i, 1);
+      }
+
+      // 柔和光晕
+      if (heartP > 0.25) {
+        const ga = 0.022 + Math.sin(t * 1.4) * 0.01;
+        const glow = ctx.createRadialGradient(centerX, heartCY, 0, centerX, heartCY, heartR * 1.3);
+        glow.addColorStop(0, `rgba(255,85,85,${ga})`);
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // ---- 启动 ----
+    resize();
+    window.addEventListener('resize', () => { resize(); startTime = null; });
+    requestAnimationFrame(animate);
+  })();
+  </script>
+</body>
+</html>
